@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block title %}Booking #{{ booking.id }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('bookings_list') }}">Bookings</a></li>
+    <li class="breadcrumb-item active">Booking #{{ booking.id }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Booking #{{ booking.id }}</h4>
+        <span class="badge status-{{ booking.status }} fs-6">{{ booking.status }}</span>
+      </div>
+      <div class="card-body">
+        <h6 class="section-heading">Event</h6>
+        <dl class="row mb-3">
+          <dt class="col-sm-4">Date</dt>
+          <dd class="col-sm-8">{{ booking.formatted_date }}</dd>
+
+          <dt class="col-sm-4">Time</dt>
+          <dd class="col-sm-8">{{ booking.start_time }} – {{ booking.end_time }}</dd>
+
+          {% if booking.event_type %}
+          <dt class="col-sm-4">Type</dt>
+          <dd class="col-sm-8">{{ booking.event_type }}</dd>
+          {% endif %}
+
+          {% if booking.venue %}
+          <dt class="col-sm-4">Venue</dt>
+          <dd class="col-sm-8">{{ booking.venue }}</dd>
+          {% endif %}
+
+          {% if booking.notes %}
+          <dt class="col-sm-4">Notes</dt>
+          <dd class="col-sm-8">{{ booking.notes }}</dd>
+          {% endif %}
+        </dl>
+
+        <h6 class="section-heading">Client</h6>
+        <dl class="row mb-3">
+          <dt class="col-sm-4">Name</dt>
+          <dd class="col-sm-8">{{ booking.client_name }}</dd>
+
+          <dt class="col-sm-4">Email</dt>
+          <dd class="col-sm-8"><a href="mailto:{{ booking.client_email }}">{{ booking.client_email }}</a></dd>
+
+          {% if booking.client_phone %}
+          <dt class="col-sm-4">Phone</dt>
+          <dd class="col-sm-8">{{ booking.client_phone }}</dd>
+          {% endif %}
+        </dl>
+
+        <h6 class="section-heading">Player</h6>
+        <dl class="row">
+          <dt class="col-sm-4">Name</dt>
+          <dd class="col-sm-8">
+            <a href="{{ url_for('player_detail', player_id=booking.player.id) }}">
+              {{ booking.player.name }}
+            </a>
+          </dd>
+          <dt class="col-sm-4">Rate</dt>
+          <dd class="col-sm-8">&pound;{{ '%.0f'|format(booking.player.hourly_rate) }}/hr</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Update Status</h5>
+      </div>
+      <div class="card-body">
+        <p class="text-muted small mb-3">
+          Current status: <strong>{{ booking.status }}</strong>
+        </p>
+        <form method="post" action="{{ url_for('update_booking_status', booking_id=booking.id) }}">
+          <div class="d-grid gap-2">
+            {% if booking.status != 'confirmed' %}
+            <button type="submit" name="status" value="confirmed"
+                    class="btn btn-success">
+              Mark as Confirmed
+            </button>
+            {% endif %}
+            {% if booking.status != 'pending' %}
+            <button type="submit" name="status" value="pending"
+                    class="btn btn-outline-warning">
+              Reset to Pending
+            </button>
+            {% endif %}
+            {% if booking.status != 'cancelled' %}
+            <button type="submit" name="status" value="cancelled"
+                    class="btn btn-outline-danger">
+              Cancel Booking
+            </button>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body text-muted small">
+        <strong>Submitted:</strong> {{ booking.created_at.strftime('%d %b %Y at %H:%M') }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

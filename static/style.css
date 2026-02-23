@@ -1,0 +1,182 @@
+/* ── Variables ─────────────────────────────────────────────────── */
+:root {
+  --horn-gold:   #c8901a;
+  --horn-dark:   #1a2640;
+  --horn-mid:    #243350;
+  --horn-light:  #f5f0e8;
+}
+
+/* ── Global ────────────────────────────────────────────────────── */
+body {
+  background-color: #f8f9fa;
+  color: #212529;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Navbar ────────────────────────────────────────────────────── */
+.navbar {
+  background-color: var(--horn-dark);
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--horn-gold) !important;
+}
+
+.horn-icon {
+  font-size: 1.2em;
+  margin-right: .15em;
+}
+
+.navbar .nav-link {
+  color: rgba(255,255,255,.85) !important;
+  font-weight: 500;
+  transition: color .15s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--horn-gold) !important;
+}
+
+.btn-register {
+  border: 1px solid var(--horn-gold) !important;
+  border-radius: .375rem;
+  padding: .3rem .75rem;
+  color: var(--horn-gold) !important;
+  margin-left: .5rem;
+}
+
+.btn-register:hover {
+  background-color: var(--horn-gold) !important;
+  color: var(--horn-dark) !important;
+}
+
+/* ── Page title ────────────────────────────────────────────────── */
+.page-title {
+  font-weight: 700;
+  color: var(--horn-dark);
+}
+
+/* ── Player cards ──────────────────────────────────────────────── */
+.player-card {
+  border: 1px solid #dee2e6;
+  border-radius: .75rem;
+  transition: box-shadow .2s, transform .15s;
+}
+
+.player-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,.12);
+  transform: translateY(-2px);
+}
+
+.player-card .card-footer {
+  background: transparent;
+  border-top: 1px solid #e9ecef;
+  padding: .75rem 1rem;
+}
+
+.bio-preview {
+  font-size: .9rem;
+  color: #555;
+  margin-bottom: 0;
+}
+
+/* ── Stat boxes ────────────────────────────────────────────────── */
+.stat-box {
+  padding: .75rem .5rem;
+  background: var(--horn-light);
+  border-radius: .5rem;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--horn-dark);
+}
+
+.stat-label {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #6c757d;
+  margin-top: .1rem;
+}
+
+/* ── Section headings inside cards ────────────────────────────── */
+.section-heading {
+  text-transform: uppercase;
+  font-size: .72rem;
+  letter-spacing: .8px;
+  color: var(--horn-gold);
+  font-weight: 700;
+  margin-bottom: .6rem;
+}
+
+/* ── Booking status badges ─────────────────────────────────────── */
+.badge.status-pending   { background-color: #fd7e14; }
+.badge.status-confirmed { background-color: #198754; }
+.badge.status-cancelled { background-color: #6c757d; }
+
+/* ── Player summary on booking page ───────────────────────────── */
+.player-summary-card {
+  border-left: 4px solid var(--horn-gold);
+  background: var(--horn-light);
+}
+
+.rate-display {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--horn-dark);
+}
+
+.rate-display small {
+  font-size: .9rem;
+  font-weight: 400;
+  color: #6c757d;
+}
+
+/* ── Empty state ───────────────────────────────────────────────── */
+.empty-state {
+  color: #6c757d;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  opacity: .4;
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+.footer {
+  background-color: var(--horn-dark);
+  color: rgba(255,255,255,.5);
+  margin-top: auto;
+}
+
+/* ── Misc ──────────────────────────────────────────────────────── */
+.breadcrumb {
+  background: transparent;
+  padding: 0;
+  font-size: .9rem;
+}
+
+.card-header {
+  background-color: var(--horn-light);
+  border-bottom: 1px solid #dee2e6;
+  font-weight: 600;
+}
+
+.table thead th {
+  background-color: var(--horn-dark);
+  color: #fff;
+  font-weight: 500;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}French Horn Players{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h1 class="page-title">French Horn Players</h1>
+    <p class="text-muted">Find and book professional French horn players for your event.</p>
+  </div>
+  <a href="{{ url_for('new_player') }}" class="btn btn-primary">+ Register Player</a>
+</div>
+
+<div class="mb-4 d-flex gap-2">
+  <a href="{{ url_for('index') }}"
+     class="btn btn-sm {{ 'btn-secondary' if not available_only else 'btn-outline-secondary' }}">
+    All Players
+  </a>
+  <a href="{{ url_for('index', available='1') }}"
+     class="btn btn-sm {{ 'btn-secondary' if available_only else 'btn-outline-secondary' }}">
+    Available Now
+  </a>
+</div>
+
+{% if players %}
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for player in players %}
+    <div class="col">
+      <div class="card player-card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title mb-0">{{ player.name }}</h5>
+            {% if player.available %}
+              <span class="badge bg-success">Available</span>
+            {% else %}
+              <span class="badge bg-secondary">Unavailable</span>
+            {% endif %}
+          </div>
+          <p class="text-muted small mb-1">
+            <strong>Experience:</strong> {{ player.years_experience }} year{{ 's' if player.years_experience != 1 }}
+          </p>
+          <p class="text-muted small mb-2">
+            <strong>Rate:</strong> &pound;{{ '%.0f'|format(player.hourly_rate) }}/hr
+          </p>
+          {% if player.bio %}
+            <p class="card-text bio-preview">{{ player.bio | truncate(120) }}</p>
+          {% endif %}
+        </div>
+        <div class="card-footer d-flex gap-2">
+          <a href="{{ url_for('player_detail', player_id=player.id) }}"
+             class="btn btn-outline-primary btn-sm flex-fill">View Profile</a>
+          {% if player.available %}
+            <a href="{{ url_for('book_player', player_id=player.id) }}"
+               class="btn btn-primary btn-sm flex-fill">Book</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state text-center py-5">
+    <div class="empty-icon mb-3">&#9835;</div>
+    <h4>No players found</h4>
+    <p class="text-muted">
+      {% if available_only %}
+        No players are currently available. Try viewing all players.
+      {% else %}
+        No players have been registered yet.
+      {% endif %}
+    </p>
+    <a href="{{ url_for('new_player') }}" class="btn btn-primary mt-2">Register a Player</a>
+  </div>
+{% endif %}
+{% endblock %}

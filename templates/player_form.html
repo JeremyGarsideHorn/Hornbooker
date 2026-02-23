@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit' if player else 'Register' }} Player{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Players</a></li>
+    {% if player %}
+      <li class="breadcrumb-item">
+        <a href="{{ url_for('player_detail', player_id=player.id) }}">{{ player.name }}</a>
+      </li>
+    {% endif %}
+    <li class="breadcrumb-item active">{{ 'Edit Profile' if player else 'Register Player' }}</li>
+  </ol>
+</nav>
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="mb-0">{{ 'Edit Player Profile' if player else 'Register a French Horn Player' }}</h4>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label for="name" class="form-label">Full Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="name" name="name"
+                   value="{{ player.name if player else '' }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" id="email" name="email"
+                   value="{{ player.email if player else '' }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="text" class="form-control" id="phone" name="phone"
+                   value="{{ player.phone if player else '' }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="bio" class="form-label">Bio</label>
+            <textarea class="form-control" id="bio" name="bio" rows="4"
+                      placeholder="Describe your experience, specialisms, and any notable credits.">{{ player.bio if player else '' }}</textarea>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="years_experience" class="form-label">Years of Experience</label>
+              <input type="number" class="form-control" id="years_experience" name="years_experience"
+                     min="0" max="60" value="{{ player.years_experience if player else 0 }}">
+            </div>
+            <div class="col-md-6">
+              <label for="hourly_rate" class="form-label">Hourly Rate (&pound;)</label>
+              <input type="number" class="form-control" id="hourly_rate" name="hourly_rate"
+                     min="0" step="0.01" value="{{ '%.2f'|format(player.hourly_rate) if player else '0.00' }}">
+            </div>
+          </div>
+
+          <div class="mb-4 form-check">
+            <input class="form-check-input" type="checkbox" id="available" name="available"
+                   {{ 'checked' if (player is none) or player.available }}>
+            <label class="form-check-label" for="available">
+              Available for bookings
+            </label>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+              {{ 'Save Changes' if player else 'Register Player' }}
+            </button>
+            <a href="{{ url_for('player_detail', player_id=player.id) if player else url_for('index') }}"
+               class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

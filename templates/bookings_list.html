@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}All Bookings{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h1 class="page-title">All Bookings</h1>
+</div>
+
+<div class="mb-4 d-flex gap-2">
+  <a href="{{ url_for('bookings_list') }}"
+     class="btn btn-sm {{ 'btn-secondary' if not status_filter else 'btn-outline-secondary' }}">All</a>
+  <a href="{{ url_for('bookings_list', status='pending') }}"
+     class="btn btn-sm {{ 'btn-warning' if status_filter == 'pending' else 'btn-outline-warning' }}">Pending</a>
+  <a href="{{ url_for('bookings_list', status='confirmed') }}"
+     class="btn btn-sm {{ 'btn-success' if status_filter == 'confirmed' else 'btn-outline-success' }}">Confirmed</a>
+  <a href="{{ url_for('bookings_list', status='cancelled') }}"
+     class="btn btn-sm {{ 'btn-secondary' if status_filter == 'cancelled' else 'btn-outline-secondary' }}">Cancelled</a>
+</div>
+
+{% if bookings %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Client</th>
+          <th>Event Date</th>
+          <th>Time</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td class="text-muted small">{{ b.id }}</td>
+          <td>
+            <a href="{{ url_for('player_detail', player_id=b.player.id) }}">{{ b.player.name }}</a>
+          </td>
+          <td>{{ b.client_name }}</td>
+          <td>{{ b.formatted_date }}</td>
+          <td class="text-muted small">{{ b.start_time }} – {{ b.end_time }}</td>
+          <td>{{ b.event_type or '—' }}</td>
+          <td><span class="badge status-{{ b.status }}">{{ b.status }}</span></td>
+          <td>
+            <a href="{{ url_for('booking_detail', booking_id=b.id) }}"
+               class="btn btn-outline-primary btn-sm">View</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state text-center py-5">
+    <div class="empty-icon mb-3">&#128203;</div>
+    <h4>No bookings found</h4>
+    <p class="text-muted">
+      {% if status_filter %}
+        No bookings with status <strong>{{ status_filter }}</strong>.
+      {% else %}
+        No bookings have been made yet.
+      {% endif %}
+    </p>
+  </div>
+{% endif %}
+{% endblock %}

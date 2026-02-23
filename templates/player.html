@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block title %}{{ player.name }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Players</a></li>
+    <li class="breadcrumb-item active">{{ player.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <!-- Player profile -->
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="card-title mb-0">{{ player.name }}</h2>
+          {% if player.available %}
+            <span class="badge bg-success fs-6">Available</span>
+          {% else %}
+            <span class="badge bg-secondary fs-6">Unavailable</span>
+          {% endif %}
+        </div>
+
+        {% if player.bio %}
+          <p class="card-text">{{ player.bio }}</p>
+        {% endif %}
+
+        <hr>
+
+        <div class="row g-3 text-center">
+          <div class="col-4">
+            <div class="stat-box">
+              <div class="stat-value">{{ player.years_experience }}</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="stat-box">
+              <div class="stat-value">&pound;{{ '%.0f'|format(player.hourly_rate) }}</div>
+              <div class="stat-label">Per Hour</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="stat-box">
+              <div class="stat-value">{{ player.bookings | length }}</div>
+              <div class="stat-label">Total Bookings</div>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <p class="mb-1"><strong>Email:</strong> <a href="mailto:{{ player.email }}">{{ player.email }}</a></p>
+        {% if player.phone %}
+          <p class="mb-0"><strong>Phone:</strong> {{ player.phone }}</p>
+        {% endif %}
+      </div>
+      <div class="card-footer d-flex gap-2">
+        {% if player.available %}
+          <a href="{{ url_for('book_player', player_id=player.id) }}" class="btn btn-primary">Book this Player</a>
+        {% endif %}
+        <a href="{{ url_for('edit_player', player_id=player.id) }}" class="btn btn-outline-secondary">Edit Profile</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upcoming bookings -->
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Upcoming Bookings</h5>
+      </div>
+      {% if upcoming_bookings %}
+        <ul class="list-group list-group-flush">
+          {% for b in upcoming_bookings %}
+          <li class="list-group-item">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-semibold">{{ b.formatted_date }}</div>
+                <div class="text-muted small">{{ b.start_time }} – {{ b.end_time }}</div>
+                {% if b.event_type %}<div class="text-muted small">{{ b.event_type }}</div>{% endif %}
+              </div>
+              <span class="badge status-{{ b.status }}">{{ b.status }}</span>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="card-body text-muted small">No upcoming bookings.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
